@@ -280,7 +280,14 @@ def build() -> None:
         "UPDATE orders SET status = 'refunded' WHERE order_id = ?",
         [(r[1],) for r in refund_rows],
     )
-
+    conn.execute(
+        """
+        UPDATE orders
+        SET status = 'completed'
+        WHERE status = 'refunded'
+          AND order_id NOT IN (SELECT order_id FROM refunds)
+        """
+    )
     coupon_rows = []
     for cid in range(1, 201):
         ctype = random.choices(["满减", "折扣", "无门槛"], weights=[60, 25, 15], k=1)[0]
