@@ -1,0 +1,10 @@
+[project]
+name = "ai-agent-30d"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "chromadb>=1.5.9",
+    "fastembed>=0.10.0",
+    "openai>=3.76.1",
+    "python-dotenv>=1.2.4",
+]
